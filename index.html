@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BloxyBet | The #1 Roblox Gambling Site</title>
+  <link rel="icon" href="https://www.roblox.com/favicon.ico"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); font-family: 'Roboto', sans-serif; color: white; margin: 0; }
+    .luckiest { font-family: 'Luckiest Guy', cursive; }
+    .glow { text-shadow: 0 0 20px #00ff9d, 0 0 40px #00ff9d; }
+    .coin { transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55); }
+    .coin.flip { transform: rotateY(1800deg); }
+    .graph-line { height: 100%; background: #00ff9d; width: 0%; transition: width 0.1s linear; }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-black/90 backdrop-blur-lg border-b border-green-500/30 fixed w-full z-50 top-0">
+    <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-16">
+      <div class="flex items-center space-x-3">
+        <img src="https://www.roblox.com/img/logo.png" alt="Roblox" class="h-10"/>
+        <h1 class="text-3xl luckiest text-green-400 glow">BloxyBet</h1>
+      </div>
+      <div class="flex items-center space-x-8 text-lg">
+        <a href="#coinflip" class="hover:text-green-400 transition">Coinflip</a>
+        <a href="#jackpot" class="hover:text-green-400 transition">Jackpot</a>
+        <a href="#crash" class="hover:text-green-400 transition">Crash</a>
+        <a href="#cases" class="hover:text-green-400 transition">Cases</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="pt-32 pb-20 text-center">
+    <h1 class="text-7xl md:text-9xl luckiest text-green-400 glow mb-4">BLOXYBET</h1>
+    <p class="text-3xl mb-6">The #1 Roblox In-Game Gambling Experience</p>
+    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+      Coinflip • Jackpot • Crash • Cases • Upgrader<br>
+      <span class="text-green-400 font-bold text-2xl">100% FREE • NO ROBUX • JUST FUN</span>
+    </p>
+  </section>
+
+  <!-- Balance -->
+  <div class="max-w-2xl mx-auto text-center mb-16">
+    <div class="bg-black/60 backdrop-blur border-2 border-green-500/50 rounded-3xl p-8">
+      <p class="text-gray-400 text-xl">Your Balance</p>
+      <p id="balance" class="text-7xl luckiest text-green-400 glow">50,000</p>
+      <p class="text-3xl">Coins</p>
+      <button onclick="claimDaily()" class="mt-4 text-yellow-400 text-xl underline hover:text-yellow-300">
+        Claim Daily +10,000 Bonus
+      </button>
+    </div>
+  </div>
+
+  <!-- GAMES GRID -->
+  <section class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-20">
+
+    <!-- COINFLIP -->
+    <div id="coinflip" class="bg-gradient-to-br from-purple-900 to-black rounded-3xl p-10 text-center border-2 border-purple-600">
+      <h3 class="text-4xl luckiest text-purple-400 mb-6">Coinflip</h3>
+      <div id="coin" class="coin w-40 h-40 mx-auto bg-gradient-to-r from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center text-8xl font-bold shadow-2xl">H</div>
+      <input type="number" id="coinflipBet" placeholder="Bet amount" min="1" class="mt-6 bg-black/60 border border-purple-500 rounded-lg px-4 py-3 text-center w-full text-2xl text-white">
+      <div class="flex gap-4 mt-4">
+        <button onclick="playCoinflip('H')" class="flex-1 bg-green-600 hover:bg-green-700 py-4 rounded-xl text-2xl font-bold">HEADS</button>
+        <button onclick="playCoinflip('T')" class="flex-1 bg-red-600 hover:bg-red-700 py-4 rounded-xl text-2xl font-bold">TAILS</button>
+      </div>
+    </div>
+
+    <!-- JACKPOT -->
+    <div id="jackpot" class="bg-gradient-to-br from-red-900 to-black rounded-3xl p-10 text-center border-2 border-red-600">
+      <h3 class="text-4xl luckiest text-red-400 mb-6">Jackpot</h3>
+      <div class="text-6xl luckiest text-yellow-400 glow" id="pot">1,284,750</div>
+      <p class="text-xl text-gray-300">Coins in pot</p>
+      <p class="text-3xl mt-4" id="entries">127 players</p>
+      <input type="number" id="jackpotBet" placeholder="Enter amount" min="100" class="mt-6 bg-black/60 border border-red-500 rounded-lg px-4 py-3 text-center w-full text-2xl text-white">
+      <button onclick="playJackpot()" class="mt-4 bg-red-600 hover:bg-red-700 w-full py-5 rounded-xl text-3xl font-bold">Add to Pot</button>
+    </div>
+
+    <!-- CRASH -->
+    <div id="crash" class="bg-gradient-to-br from-blue-900 to-black rounded-3xl p-10 text-center border-2 border-blue-600 relative overflow-hidden">
+      <h3 class="text-4xl luckiest text-blue-400 mb-6">Crash</h3>
+      <div class="text-8xl font-bold" id="crashMultiplier">1.00x</div>
+      <div class="h-4 bg-gray-800 rounded-full mt-6 overflow-hidden">
+        <div id="graph" class="graph-line"></div>
+      </div>
+      <input type="number" id="crashBet" placeholder="Bet amount" min="1" class="mt-6 bg-black/60 border border-blue-500 rounded-lg px-4 py-3 text-center w-full text-2xl text-white">
+      <button id="crashBtn" onclick="toggleCrash()" class="mt-4 bg-blue-600 hover:bg-blue-700 w-full py-5 rounded-xl text-3xl font-bold">BET</button>
+      <p id="crashStatus" class="mt-4 text-2xl text-green-400"></p>
+    </div>
+
+    <!-- CASES -->
+    <div id="cases" class="bg-gradient-to-br from-pink-900 to-black rounded-3xl p-10 text-center border-2 border-pink-600">
+      <h3 class="text-4xl luckiest text-pink-400 mb-6">Cases</h3>
+      <div class="bg-gray-900 rounded-xl p-8 mb-6 min-h-32 flex items-center justify-center">
+        <div id="caseResult" class="text-5xl luckiest text-yellow-400 glow">???</div>
+      </div>
+      <p class="text-2xl mb-2">Dominus Empyreus Case</p>
+      <p class="text-5xl luckiest text-green-400">10,000 Coins</p>
+      <button onclick="openCase()" class="mt-6 bg-pink-600 hover:bg-pink-700 w-full py-6 rounded-xl text-3xl font-bold">OPEN CASE</button>
+    </div>
+  </section>
+
+  <footer class="bg-black/80 py-16 text-center border-t border-green-500/30">
+    <p class="text-5xl luckiest text-green-400 glow mb-4">BloxyBet</p>
+    <p class="text-xl text-gray-400">Parody • No real Robux • For entertainment only • 2025</p>
+  </footer>
+
+  <script>
+    let coins = 50000;
+    const balanceEl = document.getElementById("balance");
+    let pot = 1284750;
+    let entries = 127;
+    let isCrashRunning = false;
+    let crashInterval = null;
+    let currentMultiplier = 1.00;
+
+    function updateBalance() {
+      balanceEl.textContent = coins.toLocaleString();
+      if (coins < 0) coins = 0;
+    }
+    updateBalance();
+
+    function claimDaily() {
+      coins += 10000;
+      updateBalance();
+      alert("Daily Bonus! +10,000 Coins");
+    }
+
+    function playCoinflip(choice) {
+      const bet = parseInt(document.getElementById("coinflipBet").value) || 0;
+      if (bet < 1 || bet > coins) return alert("Invalid bet!");
+      coins -= bet;
+      updateBalance();
+
+      const coin = document.getElementById("coin");
+      coin.classList.add("flip");
+      coin.textContent = "?";
+
+      setTimeout(() => {
+        const result = Math.random() < 0.5 ? "H" : "T";
+        coin.textContent = result;
+        coin.style.background = result === "H" ? "linear-gradient(to right, #22c55e, #16a34a)" : "linear-gradient(to right, #ef4444, #dc2626)";
+        coin.classList.remove("flip");
+
+        if (result === choice) {
+          coins += bet * 2;
+          alert(`YOU WON ${bet * 2} Coins!`);
+        } else {
+          alert("You lost the flip!");
+        }
+        updateBalance();
+      }, 1000);
+    }
+
+    function playJackpot() {
+      const bet = parseInt(document.getElementById("jackpotBet").value) || 0;
+      if (bet < 100 || bet > coins) return alert("Minimum 100 coins!");
+      coins -= bet;
+      pot += bet;
+      entries++;
+      document.getElementById("pot").textContent = pot.toLocaleString();
+      document.getElementById("entries").textContent = entries + " players";
+      updateBalance();
+      alert("Added to the jackpot!");
+    }
+
+    function toggleCrash() {
+      if (isCrashRunning) {
+        // Cash out
+        const bet = parseInt(document.getElementById("crashBet").value) || 0;
+        const win = Math.floor(bet * currentMultiplier);
+        coins += win;
+        document.getElementById("crashStatus").textContent = `Cashed out at ${currentMultiplier.toFixed(2)}x → +${win.toLocaleString()} Coins!`;
+        document.getElementById("crashStatus").style.color = "#22c55e";
+        stopCrash();
+      } else {
+        // Start new round
+        const bet = parseInt(document.getElementById("crashBet").value) || 0;
+        if (bet < 1 || bet > coins) return alert("Invalid bet!");
+        coins -= bet;
+        updateBalance();
+        startCrash();
+      }
+    }
+
+    function startCrash() {
+      isCrashRunning = true;
+      currentMultiplier = 1.00;
+      document.getElementById("crashMultiplier").textContent = "1.00x";
+      document.getElementById("graph").style.width = "0%";
+      document.getElementById("crashBtn").textContent = "CASH OUT";
+      document.getElementById("crashStatus").textContent = "Running...";
+
+      const crashPoint = 1 + Math.random() * 15;
+      let time = 0;
+
+      crashInterval = setInterval(() => {
+        time += 0.1;
+        currentMultiplier = (1 + time * 1.8).toFixed(2);
+        document.getElementById("crashMultiplier").textContent = currentMultiplier + "x";
+        document.getElementById("graph").style.width = (time * 8) + "%";
+
+        if (currentMultiplier >= crashPoint) {
+          document.getElementById("crashMultiplier").textContent = "CRASHED!";
+          document.getElementById("crashMultiplier").style.color = "#ef4444";
+          document.getElementById("crashStatus").textContent = `Crashed at ${crashPoint.toFixed(2)}x`;
+          document.getElementById("crashBtn").textContent = "BET";
+          stopCrash();
+        }
+      }, 100);
+    }
+
+    function stopCrash() {
+      clearInterval(crashInterval);
+      isCrashRunning = false;
+      setTimeout(() => {
+        document.getElementById("crashBtn").textContent = "BET";
+        document.getElementById("crashStatus").textContent = "";
+        document.getElementById("crashMultiplier").style.color = "white";
+      }, 2000);
+    }
+
+    const caseItems = ["Dominus Empyreus", "Valkyrie Helm", "100K Coins", "Sparkle Time Fedora", "Trash Can Hat", "Black Valk", "50K Coins"];
+    function openCase() {
+      if (coins < 10000) return alert("Need 10,000 coins!");
+      coins -= 10000;
+      updateBalance();
+
+      const result = document.getElementById("caseResult");
+      result.textContent = "SPINNING...";
+      let spins = 0;
+      const spin = setInterval(() => {
+        result.textContent = caseItems[Math.floor(Math.random() * caseItems.length)];
+        spins++;
+        if (spins > 25) {
+          clearInterval(spin);
+          const prize = caseItems[Math.floor(Math.random() * caseItems.length)];
+          result.textContent = prize;
+          if (prize.includes("Coins")) coins += parseInt(prize);
+          updateBalance();
+          alert("You won: " + prize);
+        }
+      }, 80);
+    }
+  </script>
+</body>
+</html>
